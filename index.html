@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow-x: hidden;
+}
+
+.section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ddd;
+    position: absolute;
+    min-width: 120px;
+}
+
+#catMeme {
+    margin-top: 15px;
+    display: none;
+}
+
+#loveMessage {
+    background: white;
+    padding: 40px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <div class="box">
+        <h1>Will you be my Valentine, Bebu? 🥺💖</h1>
+        <button class="btn yes" id="yesBtn" onclick="yesClick()">Yes 😍</button>
+        <button class="btn no" id="noBtn" onclick="noClick()">No 😒</button>
+
+        <!-- Replace this GIF link with your begging/crying cat GIF -->
+        <img id="catMeme" src="https://media.tenor.com/7hZzXzHn0XUAAAAC/crying-cat.gif" width="200">
+    </div>
+</div>
+
+<div id="loveMessage" style="display:none;">
+    <h2>💕YEHEYYYY 💖🎉</h2>
+    <h3>Happy Valentine's Day, my Bebu 🌹</h3>
+    <br><br>
+    <p>Scroll down bebu 👇</p>
+    <br><br>
+    <p>
+    Bebu! Mahal! Future Asawa🥰 Happy happy Valentines day😁 
+    You are the most beautiful girl in my eyes bebu.
+    Despite of being LDR..napadama mo sakin ang pagmamahal na di ko pa nararanasan
+    Sobrang lucky  to have you as my Girlfriend bebu, you didn't just love me..
+    you cared for me like no one ever did. You are my source of strength, happiness,
+    , comfort and love💕.I see all your effort, gaano mo ako ka mahal. kaya 
+    tutumbasan ko yan at sosobrahan. Proud ako na ikaw naging GF and magiging future wife. 
+    I can't wait for the day na magkakasama na tayo🥺
+    For now ito muna gift ko sayo I hope nagustuhan mo🥰 I LOVE YOU😘🫶
+    </p>
+    <p>
+    I promise to always choose you, laugh with you, cry with you, and annoy you lovingly
+    for the rest of our lives 😆💖 MWUAHH😘
+    </p>
+</div>
+
+<script>
+
+let clickCount = 0;
+let yesSize = 1;
+let noScale = 1;
+
+const teaseTexts = [
+    "Sure ka Bebu? 😭",
+    "Think again pls 🥺",
+    "Bebu naman ehhh 😢",
+    "Final answer mo na ba? 😭",
+    "Hala kaaaa 😩",
+    "bebu!! 😭🐱"
+];
+
+function moveButton() {
+    const noBtn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function noClick() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const cat = document.getElementById("catMeme");
+
+    clickCount++;
+
+    // Change text inside button
+    noBtn.innerHTML = teaseTexts[clickCount % teaseTexts.length];
+
+    // Slight shrink
+    if (noScale > 0.7) {
+        noScale -= 0.05;
+        noBtn.style.transform = `scale(${noScale})`;
+    }
+
+    // Yes grows
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    moveButton();
+
+    // Show crying cat after 2 clicks
+    if (clickCount >= 2) {
+        cat.style.display = "block";
+    }
+}
+
+document.getElementById("noBtn").addEventListener("mouseover", moveButton);
+
+function yesClick() {
+    document.querySelector(".section").style.display = "none";
+    document.getElementById("loveMessage").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+// Floating hearts
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+setInterval(createHearts, 300);
+
+</script>
+
+</body>
+</html>
